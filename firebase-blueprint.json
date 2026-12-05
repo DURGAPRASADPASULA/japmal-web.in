@@ -1,0 +1,185 @@
+{
+  "entities": {
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "A sacred product saved to a signed-in user's personal wishlist.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the wishlist owner."
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "Catalog product identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the item was saved."
+        }
+      },
+      "required": ["userId", "productId", "createdAt"]
+    },
+    "SacredOrder": {
+      "title": "SacredOrder",
+      "description": "Immutable sacred order record placed by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^VM-[0-9]{4,8}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["UPI", "Cards", "Net Banking", "Cash on Delivery"]
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "hasEnergization": {
+          "type": "boolean"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "itemLines": {
+          "type": "array",
+          "description": "Bounded summary lines for items in the order (max 25)."
+        },
+        "recipientName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "street": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "pincode": {
+          "type": "string",
+          "maxLength": 6,
+          "pattern": "^[0-9]{6}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "orderNumber",
+        "status",
+        "paymentMethod",
+        "subtotal",
+        "shippingFee",
+        "total",
+        "hasEnergization",
+        "itemCount",
+        "itemLines",
+        "recipientName",
+        "phone",
+        "street",
+        "city",
+        "state",
+        "pincode",
+        "createdAt"
+      ]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Verified customer review for a sacred product.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "variantBought": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "productId",
+        "author",
+        "city",
+        "rating",
+        "variantBought",
+        "comment",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Private per-user saved wishlist items."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/SacredOrder" },
+      "description": "Private per-user sacred order receipts including PII shipping fields."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Publicly readable product reviews authored by authenticated users."
+    }
+  }
+}

@@ -1,0 +1,190 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default-deny everything unless explicitly matched below
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidProductId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-z0-9\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Validation Blueprint: WishlistItem
+    function isValidWishlistItem(data, userId, productId) {
+      return data.keys().hasAll(['userId', 'productId', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'productId', 'createdAt'])
+        && data.userId is string
+        && data.userId.size() <= 128
+        && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && isValidProductId(data.productId)
+        && data.productId == productId
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // Validation Blueprint: SacredOrder
+    function isValidOrder(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'orderNumber', 'status', 'paymentMethod',
+          'subtotal', 'shippingFee', 'total', 'hasEnergization',
+          'itemCount', 'itemLines', 'recipientName', 'phone',
+          'street', 'city', 'state', 'pincode', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'orderNumber', 'status', 'paymentMethod',
+          'subtotal', 'shippingFee', 'total', 'hasEnergization',
+          'itemCount', 'itemLines', 'recipientName', 'phone',
+          'street', 'city', 'state', 'pincode', 'createdAt'
+        ])
+        && data.userId is string
+        && data.userId.size() <= 128
+        && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && data.orderNumber is string
+        && data.orderNumber.size() >= 6
+        && data.orderNumber.size() <= 24
+        && data.orderNumber.matches('^VM-[0-9]{4,8}$')
+        && data.status == 'confirmed'
+        && data.paymentMethod in ['UPI', 'Cards', 'Net Banking', 'Cash on Delivery']
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 5000000
+        && data.shippingFee is number && data.shippingFee >= 0 && data.shippingFee <= 10000
+        && data.total is number && data.total > 0 && data.total <= 5010000
+        && data.hasEnergization is bool
+        && data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 100
+        && data.itemLines is list
+        && data.itemLines.size() >= 1
+        && data.itemLines.size() <= 25
+        && data.itemLines[0] is string
+        && data.itemLines[0].size() <= 200
+        && data.recipientName is string && data.recipientName.size() >= 1 && data.recipientName.size() <= 120
+        && data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 24
+        && data.street is string && data.street.size() >= 2 && data.street.size() <= 240
+        && data.city is string && data.city.size() >= 1 && data.city.size() <= 80
+        && data.state is string && data.state.size() >= 1 && data.state.size() <= 80
+        && data.pincode is string && data.pincode.size() == 6 && data.pincode.matches('^[0-9]{6}$')
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // Validation Blueprint: ProductReview
+    function isValidReview(data) {
+      return data.keys().hasAll([
+          'userId', 'productId', 'author', 'city',
+          'rating', 'variantBought', 'comment', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'productId', 'author', 'city',
+          'rating', 'variantBought', 'comment', 'createdAt'
+        ])
+        && data.userId is string
+        && data.userId.size() <= 128
+        && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.userId == request.auth.uid
+        && isValidProductId(data.productId)
+        && data.author is string && data.author.size() >= 1 && data.author.size() <= 80
+        && data.city is string && data.city.size() >= 1 && data.city.size() <= 80
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.variantBought is string && data.variantBought.size() >= 1 && data.variantBought.size() <= 120
+        && data.comment is string && data.comment.size() >= 2 && data.comment.size() <= 1000
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // Private per-user wishlist subcollection
+    match /users/{userId}/wishlist/{productId} {
+      allow get: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidProductId(productId)
+        && existing().userId == request.auth.uid;
+
+      allow list: if isVerifiedUser()
+        && isOwner(userId)
+        && existing().userId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidProductId(productId)
+        && isValidWishlistItem(incoming(), userId, productId);
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidProductId(productId)
+        && existing().userId == request.auth.uid;
+    }
+
+    // Private per-user order receipts (contains PII — strictly owner-isolated & immutable)
+    match /users/{userId}/orders/{orderId} {
+      allow get: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidId(orderId)
+        && (resource == null || existing().userId == request.auth.uid);
+
+      allow list: if isVerifiedUser()
+        && isOwner(userId)
+        && existing().userId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidId(orderId)
+        && isValidOrder(incoming(), userId);
+
+      allow update, delete: if false;
+    }
+
+    // Public non-PII product reviews authored by verified users
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+
+      allow list: if existing().productId is string
+        && existing().productId.size() <= 64;
+
+      allow create: if isVerifiedUser()
+        && isValidId(reviewId)
+        && isValidReview(incoming());
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(reviewId)
+        && existing().userId == request.auth.uid;
+    }
+  }
+}
