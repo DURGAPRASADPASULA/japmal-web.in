@@ -1,3 +1,5 @@
+import spotlightImg1 from '../assets/images/karungali_silver_mala_1794543668335.jpg';
+import spotlightImg2 from '../assets/images/karungali_rudraksha_combo_1794543675179.jpg';
 import { Droplets, Heart, SearchX, ShoppingBag } from 'lucide-react';
 import { CATEGORIES } from '../data/products';
 import { CategoryName, Product } from '../types/store';
@@ -289,7 +291,7 @@ export function CatalogSection({
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
               <div className="rounded-xl overflow-hidden border border-[#B5832D]/25 bg-white">
                 <ResilientImage
-                  src="/src/assets/images/karungali_silver_mala_1794543668335.jpg"
+                  src={spotlightImg1}
                   alt="925 Sterling silver capped Karungali ebony beads macro craft"
                   className="w-full aspect-[4/3] object-cover"
                 />
@@ -304,7 +306,7 @@ export function CatalogSection({
               </div>
               <div className="rounded-xl overflow-hidden border border-[#B5832D]/25 bg-white">
                 <ResilientImage
-                  src="/src/assets/images/karungali_rudraksha_combo_1794543675179.jpg"
+                  src={spotlightImg2}
                   alt="Signed botanical lab authenticity certificate with Karungali and Rudraksha box"
                   className="w-full aspect-[4/3] object-cover"
                 />
