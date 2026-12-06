@@ -1,6 +1,22 @@
+import imgAsset1 from '../assets/images/hero_sacred_malas_1794543667283.jpg';
+import imgAsset2 from '../assets/images/karungali_original_mala_1794543668217.jpg';
+import imgAsset3 from '../assets/images/karungali_copper_mala_1794543668232.jpg';
+import imgAsset4 from '../assets/images/karungali_silver_mala_1794543668335.jpg';
+import imgAsset5 from '../assets/images/karungali_bracelet_beads_1794543668428.jpg';
+import imgAsset6 from '../assets/images/red_sandalwood_mala_1794543670034.jpg';
+import imgAsset7 from '../assets/images/white_sandalwood_mala_1794543669015.jpg';
+import imgAsset8 from '../assets/images/tulsi_japa_mala_1794543670789.jpg';
+import imgAsset9 from '../assets/images/gomukhi_bag_counter_1794543673322.jpg';
+import imgAsset10 from '../assets/images/sphatik_crystal_mala_1794543670847.jpg';
+import imgAsset11 from '../assets/images/kamal_gatta_mala_1794543673087.jpg';
+import imgAsset12 from '../assets/images/brass_pooja_thali_1794543674727.jpg';
+import imgAsset13 from '../assets/images/haldi_turmeric_mala_1794543672509.jpg';
+import imgAsset14 from '../assets/images/nepali_rudraksha_mala_1794543672668.jpg';
+import imgAsset15 from '../assets/images/karungali_rudraksha_combo_1794543675179.jpg';
+
 import { CategoryName, Product } from '../types/store';
 
-export const HERO_BANNER_IMAGE = '/src/assets/images/hero_sacred_malas_1794543667283.jpg';
+export const HERO_BANNER_IMAGE = imgAsset1;
 
 export const PRAN_PRATISHTHA_FEE = 251;
 export const FREE_SHIPPING_THRESHOLD = 1499;
@@ -30,9 +46,9 @@ export const PRODUCTS: Product[] = [
     beadCount: '108 + 1 Guru Bead',
     origin: 'Tamil Nadu Heartwood',
     images: [
-      '/src/assets/images/karungali_original_mala_1794543668217.jpg',
-      '/src/assets/images/karungali_copper_mala_1794543668232.jpg',
-      '/src/assets/images/karungali_silver_mala_1794543668335.jpg',
+      imgAsset2,
+      imgAsset3,
+      imgAsset4,
     ],
     tag: 'Bestseller',
     supportsBeadSizes: true,
@@ -94,9 +110,9 @@ export const PRODUCTS: Product[] = [
     beadCount: '108 + 1 Guru Bead',
     origin: 'Coimbatore Artisanal Guild',
     images: [
-      '/src/assets/images/karungali_silver_mala_1794543668335.jpg',
-      '/src/assets/images/karungali_original_mala_1794543668217.jpg',
-      '/src/assets/images/karungali_copper_mala_1794543668232.jpg',
+      imgAsset4,
+      imgAsset2,
+      imgAsset3,
     ],
     tag: 'Heirloom Craft',
     supportsBeadSizes: true,
@@ -145,9 +161,9 @@ export const PRODUCTS: Product[] = [
     beadCount: '108 + 1 Guru Bead',
     origin: 'Madurai Craft Collective',
     images: [
-      '/src/assets/images/karungali_copper_mala_1794543668232.jpg',
-      '/src/assets/images/karungali_original_mala_1794543668217.jpg',
-      '/src/assets/images/karungali_silver_mala_1794543668335.jpg',
+      imgAsset3,
+      imgAsset2,
+      imgAsset4,
     ],
     supportsBeadSizes: true,
     defaultBeadSize: '8mm',
@@ -194,8 +210,8 @@ export const PRODUCTS: Product[] = [
     beadCount: '21–27 Wrist Beads',
     origin: 'Tamil Nadu Heartwood',
     images: [
-      '/src/assets/images/karungali_bracelet_beads_1794543668428.jpg',
-      '/src/assets/images/karungali_original_mala_1794543668217.jpg',
+      imgAsset5,
+      imgAsset2,
     ],
     tag: 'Daily Wear',
     supportsBeadSizes: true,
@@ -243,8 +259,8 @@ export const PRODUCTS: Product[] = [
     beadCount: '108 + 1 Guru Bead',
     origin: 'Andhra Pradesh Forests',
     images: [
-      '/src/assets/images/red_sandalwood_mala_1794543670034.jpg',
-      '/src/assets/images/white_sandalwood_mala_1794543669015.jpg',
+      imgAsset6,
+      imgAsset7,
     ],
     tag: 'Devi & Surya Japa',
     supportsBeadSizes: true,
@@ -293,8 +309,8 @@ export const PRODUCTS: Product[] = [
     beadCount: '108 + 1 Guru Bead',
     origin: 'Mysore Heritage Craft',
     images: [
-      '/src/assets/images/white_sandalwood_mala_1794543669015.jpg',
-      '/src/assets/images/red_sandalwood_mala_1794543670034.jpg',
+      imgAsset7,
+      imgAsset6,
     ],
     tag: 'Natural Fragrance',
     supportsBeadSizes: true,
@@ -342,8 +358,8 @@ export const PRODUCTS: Product[] = [
     beadCount: '108 + 1 Guru Bead',
     origin: 'Vrindavan Artisans',
     images: [
-      '/src/assets/images/tulsi_japa_mala_1794543670789.jpg',
-      '/src/assets/images/gomukhi_bag_counter_1794543673322.jpg',
+      imgAsset8,
+      imgAsset9,
     ],
     tag: 'Vaishnava Tradition',
     supportsBeadSizes: true,
@@ -391,8 +407,8 @@ export const PRODUCTS: Product[] = [
     beadCount: '108 + 1 Guru Bead',
     origin: 'Himalayan Quartz Lapidary',
     images: [
-      '/src/assets/images/sphatik_crystal_mala_1794543670847.jpg',
-      '/src/assets/images/karungali_silver_mala_1794543668335.jpg',
+      imgAsset10,
+      imgAsset4,
     ],
     tag: 'Cooling Clarity',
     supportsBeadSizes: true,
@@ -440,8 +456,8 @@ export const PRODUCTS: Product[] = [
     beadCount: '108 + 1 Guru Bead',
     origin: 'Bengal & Varanasi Wetlands',
     images: [
-      '/src/assets/images/kamal_gatta_mala_1794543673087.jpg',
-      '/src/assets/images/brass_pooja_thali_1794543674727.jpg',
+      imgAsset11,
+      imgAsset12,
     ],
     supportsBeadSizes: true,
     defaultBeadSize: '8mm',
@@ -488,8 +504,8 @@ export const PRODUCTS: Product[] = [
     beadCount: '108 + 1 Guru Bead',
     origin: 'Erode & Sangli Farms',
     images: [
-      '/src/assets/images/haldi_turmeric_mala_1794543672509.jpg',
-      '/src/assets/images/kamal_gatta_mala_1794543673087.jpg',
+      imgAsset13,
+      imgAsset11,
     ],
     supportsBeadSizes: true,
     defaultBeadSize: '8mm',
@@ -537,8 +553,8 @@ export const PRODUCTS: Product[] = [
     beadCount: '108 + 1 Guru Bead',
     origin: 'Eastern Nepal Hills',
     images: [
-      '/src/assets/images/nepali_rudraksha_mala_1794543672668.jpg',
-      '/src/assets/images/karungali_rudraksha_combo_1794543675179.jpg',
+      imgAsset14,
+      imgAsset15,
     ],
     tag: 'Lab Certified',
     supportsBeadSizes: true,
@@ -586,8 +602,8 @@ export const PRODUCTS: Product[] = [
     beadCount: 'Fits 108-Bead Malas (6–10mm)',
     origin: 'Varanasi Handloom Weavers',
     images: [
-      '/src/assets/images/gomukhi_bag_counter_1794543673322.jpg',
-      '/src/assets/images/tulsi_japa_mala_1794543670789.jpg',
+      imgAsset9,
+      imgAsset8,
     ],
     supportsBeadSizes: false,
     defaultBeadSize: '8mm',
@@ -633,8 +649,8 @@ export const PRODUCTS: Product[] = [
     beadCount: 'Counts 00000 – 99999 Rounds',
     origin: 'Moradabad Metalcraft',
     images: [
-      '/src/assets/images/gomukhi_bag_counter_1794543673322.jpg',
-      '/src/assets/images/brass_pooja_thali_1794543674727.jpg',
+      imgAsset9,
+      imgAsset12,
     ],
     supportsBeadSizes: false,
     defaultBeadSize: '8mm',
@@ -680,8 +696,8 @@ export const PRODUCTS: Product[] = [
     beadCount: '10-inch Thali + 4 Vessels',
     origin: 'Moradabad Heritage Foundry',
     images: [
-      '/src/assets/images/brass_pooja_thali_1794543674727.jpg',
-      '/src/assets/images/gomukhi_bag_counter_1794543673322.jpg',
+      imgAsset12,
+      imgAsset9,
     ],
     tag: '5-Piece Set',
     supportsBeadSizes: false,
@@ -729,9 +745,9 @@ export const PRODUCTS: Product[] = [
     beadCount: '2 × 108-Bead Malas + Certificate',
     origin: 'Tamil Nadu & Nepal',
     images: [
-      '/src/assets/images/karungali_rudraksha_combo_1794543675179.jpg',
-      '/src/assets/images/karungali_original_mala_1794543668217.jpg',
-      '/src/assets/images/nepali_rudraksha_mala_1794543672668.jpg',
+      imgAsset15,
+      imgAsset2,
+      imgAsset14,
     ],
     tag: 'Save ₹700',
     supportsBeadSizes: true,
